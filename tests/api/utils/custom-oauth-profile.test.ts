@@ -87,6 +87,26 @@ describe("mapCustomOAuthProfileToUser", () => {
       ),
     ).toEqual({ name: "Jane Doe", image: undefined, locale: null });
   });
+
+  it("leaves email verification to the provider by default", () => {
+    expect(
+      mapCustomOAuthProfileToUser({
+        name: "Jane Doe",
+        email: "jane@example.com",
+        email_verified: false,
+      }),
+    ).not.toHaveProperty("emailVerified");
+  });
+
+  it("marks the email verified when the provider is trusted", () => {
+    expect(
+      mapCustomOAuthProfileToUser(
+        { name: "Jane Doe", email: "jane@example.com" },
+        [],
+        { trustEmail: true },
+      ),
+    ).toEqual({ name: "Jane Doe", emailVerified: true });
+  });
 });
 
 describe("readCustomOAuthPicture", () => {

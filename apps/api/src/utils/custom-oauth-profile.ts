@@ -20,6 +20,7 @@ export function readCustomOAuthPicture(profile: Record<string, unknown>) {
 export function mapCustomOAuthProfileToUser(
   profile: Record<string, unknown>,
   managedFields: readonly ManagedProfileField[] = [],
+  options: { trustEmail?: boolean } = {},
 ) {
   const email = stringOrEmpty(profile.email);
   const nameFromParts = [
@@ -46,5 +47,8 @@ export function mapCustomOAuthProfileToUser(
       : typeof profile.locale === "string"
         ? { locale: profile.locale }
         : {}),
+    // Some providers, such as Microsoft Entra ID, never send `email_verified`.
+    // Operators who control their provider can opt in to vouch for its email.
+    ...(options.trustEmail ? { emailVerified: true } : {}),
   };
 }
