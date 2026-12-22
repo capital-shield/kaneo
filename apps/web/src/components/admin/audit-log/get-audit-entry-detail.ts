@@ -107,6 +107,7 @@ export function getAuditEntryDetail(
             count: metadata.count,
           })
         : null;
+    case "api_key.created":
     case "api_key.revoked":
       return text(metadata.keyName);
     case "workspace.member_added":

@@ -1,6 +1,7 @@
 import {
   Activity,
   Bell,
+  Bot,
   Building2,
   Code,
   CreditCard,
@@ -65,6 +66,12 @@ const ADMIN_LINKS = [
     labelKey: "settings:adminWorkspaces.title",
     to: "/dashboard/settings/admin/workspaces",
     icon: Building2,
+  },
+  {
+    id: "admin-service-accounts",
+    labelKey: "settings:adminServiceAccounts.title",
+    to: "/dashboard/settings/admin/service-accounts",
+    icon: Bot,
   },
   {
     id: "admin-audit-log",

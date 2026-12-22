@@ -18,6 +18,7 @@ describe("admin page redirects", () => {
     "overview",
     "workspaces",
     "roles",
+    "service-accounts",
     "audit-log",
     "system",
     "settings",

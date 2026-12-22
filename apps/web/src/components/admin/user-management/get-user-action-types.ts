@@ -12,11 +12,18 @@ type Options = {
 
 /** The confirmable actions a directory row offers, in menu order. */
 export function getUserActionTypes(
-  user: Pick<AdminUser, "emailVerified" | "banned" | "isAnonymous">,
+  user: Pick<
+    AdminUser,
+    "emailVerified" | "banned" | "isAnonymous" | "isServiceAccount"
+  >,
   { isSelf, canSendPasswordReset, permissions }: Options,
 ): UserActionType[] {
   const types: UserActionType[] = [];
-  if (!user.isAnonymous && permissions.includes("users:credentials")) {
+  if (
+    !user.isAnonymous &&
+    !user.isServiceAccount &&
+    permissions.includes("users:credentials")
+  ) {
     if (canSendPasswordReset) types.push("sendPasswordReset");
     if (!user.emailVerified)
       types.push("sendVerification", "markEmailVerified");

@@ -1047,6 +1047,11 @@ export async function runStartupTasks() {
       await migrate(getDatabase(), {
         migrationsFolder: `${currentDir}/../drizzle`,
       });
+      // Fork-only schema changes; see drizzle-fork/README.md.
+      await migrate(getDatabase(), {
+        migrationsFolder: `${currentDir}/../drizzle-fork`,
+        migrationsTable: "__drizzle_migrations_fork",
+      });
       console.log("✅ Database migrated successfully!");
     },
   });

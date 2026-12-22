@@ -123,20 +123,23 @@ export function UserDirectoryRow({
           </div>
           <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
             <span className="truncate">{user.email}</span>
-            {user.emailVerified ? null : (
+            {user.emailVerified || user.isServiceAccount ? null : (
               <span className="shrink-0 text-warning-foreground">
                 {t("settings:adminUsers.unverified")}
               </span>
             )}
           </span>
           <div className="mt-1.5 flex items-center gap-2 sm:hidden">
-            <UserRoleBadge role={role} />
+            <UserRoleBadge
+              role={role}
+              isServiceAccount={user.isServiceAccount}
+            />
             <UserStatus isDeactivated={isDeactivated} />
           </div>
         </div>
       </div>
       <div role="cell" className={cn(CELL_CLASS, USER_DIRECTORY_COLUMNS.role)}>
-        <UserRoleBadge role={role} />
+        <UserRoleBadge role={role} isServiceAccount={user.isServiceAccount} />
       </div>
       <div
         role="cell"

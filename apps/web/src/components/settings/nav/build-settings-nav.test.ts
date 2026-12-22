@@ -69,6 +69,7 @@ describe("buildSettingsNav", () => {
       "/dashboard/settings/admin/users",
       "/dashboard/settings/admin/roles",
       "/dashboard/settings/admin/workspaces",
+      "/dashboard/settings/admin/service-accounts",
       "/dashboard/settings/admin/audit-log",
       "/dashboard/settings/admin/system",
     ]);

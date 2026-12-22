@@ -4,6 +4,7 @@ import {
   errorResponse,
   jsonResponse,
 } from "../openapi";
+import serviceAccounts from "../service-account";
 import { requireInstancePermission } from "./roles/require-instance-permission";
 import { requireUserSession } from "../utils/require-user-session";
 import { adminAuditRequest } from "./audit/admin-audit-request";
@@ -545,6 +546,7 @@ const admin = apiRouter()
   .route("/roles", adminRoleRoutes)
   .route("/settings", adminSettingsRoutes)
   .route("/webhooks", adminWebhookRoutes)
+  .route("/service-accounts", serviceAccounts)
   .route("/", adminUserSecurityRoutes);
 
 export default admin;

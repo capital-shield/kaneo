@@ -59,6 +59,9 @@ export const userTable = pgTable("user", {
   emailVerificationRequired: boolean("email_verification_required")
     .default(false)
     .notNull(),
+  // Fork: a non-human user that authenticates only with API keys. It is
+  // created by instance admins and can never hold a session.
+  isServiceAccount: boolean("is_service_account").default(false).notNull(),
 });
 
 export const sessionTable = pgTable(

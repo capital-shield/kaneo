@@ -10,6 +10,7 @@ export const ADMIN_PAGE_PERMISSIONS = {
   "/dashboard/settings/admin/users": ["users:read"],
   "/dashboard/settings/admin/roles": ["roles:manage"],
   "/dashboard/settings/admin/workspaces": ["workspaces:read"],
+  "/dashboard/settings/admin/service-accounts": ["roles:manage"],
   "/dashboard/settings/admin/audit-log": ["audit:read"],
   "/dashboard/settings/admin/system": ["system:read"],
   "/dashboard/settings/admin/settings": ["instance:settings"],

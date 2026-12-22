@@ -49,6 +49,7 @@ import { Route as LayoutAuthenticatedDashboardSettingsAdminIndexRouteImport } fr
 import { Route as LayoutAuthenticatedDashboardSettingsAdminAuditLogRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/audit-log'
 import { Route as LayoutAuthenticatedDashboardSettingsAdminOverviewRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/overview'
 import { Route as LayoutAuthenticatedDashboardSettingsAdminRolesRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/roles'
+import { Route as LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/service-accounts'
 import { Route as LayoutAuthenticatedDashboardSettingsAdminSettingsRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/settings'
 import { Route as LayoutAuthenticatedDashboardSettingsAdminSystemRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/system'
 import { Route as LayoutAuthenticatedDashboardSettingsAdminUsersRouteImport } from './routes/_layout/_authenticated/dashboard/settings/admin/users'
@@ -302,6 +303,12 @@ const LayoutAuthenticatedDashboardSettingsAdminRolesRoute =
     path: '/roles',
     getParentRoute: () => LayoutAuthenticatedDashboardSettingsAdminRoute,
   } as any)
+const LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute =
+  LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRouteImport.update({
+    id: '/service-accounts',
+    path: '/service-accounts',
+    getParentRoute: () => LayoutAuthenticatedDashboardSettingsAdminRoute,
+  } as any)
 const LayoutAuthenticatedDashboardSettingsAdminSettingsRoute =
   LayoutAuthenticatedDashboardSettingsAdminSettingsRouteImport.update({
     id: '/settings',
@@ -539,6 +546,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/settings/admin/audit-log': typeof LayoutAuthenticatedDashboardSettingsAdminAuditLogRoute
   '/dashboard/settings/admin/overview': typeof LayoutAuthenticatedDashboardSettingsAdminOverviewRoute
   '/dashboard/settings/admin/roles': typeof LayoutAuthenticatedDashboardSettingsAdminRolesRoute
+  '/dashboard/settings/admin/service-accounts': typeof LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute
   '/dashboard/settings/admin/settings': typeof LayoutAuthenticatedDashboardSettingsAdminSettingsRoute
   '/dashboard/settings/admin/system': typeof LayoutAuthenticatedDashboardSettingsAdminSystemRoute
   '/dashboard/settings/admin/users': typeof LayoutAuthenticatedDashboardSettingsAdminUsersRoute
@@ -603,6 +611,7 @@ export interface FileRoutesByTo {
   '/dashboard/settings/admin/audit-log': typeof LayoutAuthenticatedDashboardSettingsAdminAuditLogRoute
   '/dashboard/settings/admin/overview': typeof LayoutAuthenticatedDashboardSettingsAdminOverviewRoute
   '/dashboard/settings/admin/roles': typeof LayoutAuthenticatedDashboardSettingsAdminRolesRoute
+  '/dashboard/settings/admin/service-accounts': typeof LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute
   '/dashboard/settings/admin/settings': typeof LayoutAuthenticatedDashboardSettingsAdminSettingsRoute
   '/dashboard/settings/admin/system': typeof LayoutAuthenticatedDashboardSettingsAdminSystemRoute
   '/dashboard/settings/admin/users': typeof LayoutAuthenticatedDashboardSettingsAdminUsersRoute
@@ -674,6 +683,7 @@ export interface FileRoutesById {
   '/_layout/_authenticated/dashboard/settings/admin/audit-log': typeof LayoutAuthenticatedDashboardSettingsAdminAuditLogRoute
   '/_layout/_authenticated/dashboard/settings/admin/overview': typeof LayoutAuthenticatedDashboardSettingsAdminOverviewRoute
   '/_layout/_authenticated/dashboard/settings/admin/roles': typeof LayoutAuthenticatedDashboardSettingsAdminRolesRoute
+  '/_layout/_authenticated/dashboard/settings/admin/service-accounts': typeof LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute
   '/_layout/_authenticated/dashboard/settings/admin/settings': typeof LayoutAuthenticatedDashboardSettingsAdminSettingsRoute
   '/_layout/_authenticated/dashboard/settings/admin/system': typeof LayoutAuthenticatedDashboardSettingsAdminSystemRoute
   '/_layout/_authenticated/dashboard/settings/admin/users': typeof LayoutAuthenticatedDashboardSettingsAdminUsersRoute
@@ -744,6 +754,7 @@ export interface FileRouteTypes {
     | '/dashboard/settings/admin/audit-log'
     | '/dashboard/settings/admin/overview'
     | '/dashboard/settings/admin/roles'
+    | '/dashboard/settings/admin/service-accounts'
     | '/dashboard/settings/admin/settings'
     | '/dashboard/settings/admin/system'
     | '/dashboard/settings/admin/users'
@@ -808,6 +819,7 @@ export interface FileRouteTypes {
     | '/dashboard/settings/admin/audit-log'
     | '/dashboard/settings/admin/overview'
     | '/dashboard/settings/admin/roles'
+    | '/dashboard/settings/admin/service-accounts'
     | '/dashboard/settings/admin/settings'
     | '/dashboard/settings/admin/system'
     | '/dashboard/settings/admin/users'
@@ -878,6 +890,7 @@ export interface FileRouteTypes {
     | '/_layout/_authenticated/dashboard/settings/admin/audit-log'
     | '/_layout/_authenticated/dashboard/settings/admin/overview'
     | '/_layout/_authenticated/dashboard/settings/admin/roles'
+    | '/_layout/_authenticated/dashboard/settings/admin/service-accounts'
     | '/_layout/_authenticated/dashboard/settings/admin/settings'
     | '/_layout/_authenticated/dashboard/settings/admin/system'
     | '/_layout/_authenticated/dashboard/settings/admin/users'
@@ -1202,6 +1215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAuthenticatedDashboardSettingsAdminRolesRouteImport
       parentRoute: typeof LayoutAuthenticatedDashboardSettingsAdminRoute
     }
+    '/_layout/_authenticated/dashboard/settings/admin/service-accounts': {
+      id: '/_layout/_authenticated/dashboard/settings/admin/service-accounts'
+      path: '/service-accounts'
+      fullPath: '/dashboard/settings/admin/service-accounts'
+      preLoaderRoute: typeof LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRouteImport
+      parentRoute: typeof LayoutAuthenticatedDashboardSettingsAdminRoute
+    }
     '/_layout/_authenticated/dashboard/settings/admin/settings': {
       id: '/_layout/_authenticated/dashboard/settings/admin/settings'
       path: '/settings'
@@ -1432,6 +1452,7 @@ interface LayoutAuthenticatedDashboardSettingsAdminRouteChildren {
   LayoutAuthenticatedDashboardSettingsAdminAuditLogRoute: typeof LayoutAuthenticatedDashboardSettingsAdminAuditLogRoute
   LayoutAuthenticatedDashboardSettingsAdminOverviewRoute: typeof LayoutAuthenticatedDashboardSettingsAdminOverviewRoute
   LayoutAuthenticatedDashboardSettingsAdminRolesRoute: typeof LayoutAuthenticatedDashboardSettingsAdminRolesRoute
+  LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute: typeof LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute
   LayoutAuthenticatedDashboardSettingsAdminSettingsRoute: typeof LayoutAuthenticatedDashboardSettingsAdminSettingsRoute
   LayoutAuthenticatedDashboardSettingsAdminSystemRoute: typeof LayoutAuthenticatedDashboardSettingsAdminSystemRoute
   LayoutAuthenticatedDashboardSettingsAdminUsersRoute: typeof LayoutAuthenticatedDashboardSettingsAdminUsersRoute
@@ -1448,6 +1469,8 @@ const LayoutAuthenticatedDashboardSettingsAdminRouteChildren: LayoutAuthenticate
       LayoutAuthenticatedDashboardSettingsAdminOverviewRoute,
     LayoutAuthenticatedDashboardSettingsAdminRolesRoute:
       LayoutAuthenticatedDashboardSettingsAdminRolesRoute,
+    LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute:
+      LayoutAuthenticatedDashboardSettingsAdminServiceAccountsRoute,
     LayoutAuthenticatedDashboardSettingsAdminSettingsRoute:
       LayoutAuthenticatedDashboardSettingsAdminSettingsRoute,
     LayoutAuthenticatedDashboardSettingsAdminSystemRoute:

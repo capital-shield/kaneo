@@ -7,17 +7,19 @@ const options = {
   permissions: ["users:credentials", "users:disable", "users:delete"] as const,
 };
 
+const person = { isServiceAccount: false };
+
 describe("getUserActionTypes", () => {
   it("offers verification actions only for unverified addresses", () => {
     expect(
       getUserActionTypes(
-        { isAnonymous: false, emailVerified: true, banned: false },
+        { ...person, isAnonymous: false, emailVerified: true, banned: false },
         options,
       ),
     ).toEqual(["sendPasswordReset", "deactivate", "delete"]);
     expect(
       getUserActionTypes(
-        { isAnonymous: false, emailVerified: false, banned: true },
+        { ...person, isAnonymous: false, emailVerified: false, banned: true },
         options,
       ),
     ).toEqual([
@@ -32,7 +34,21 @@ describe("getUserActionTypes", () => {
   it("omits every email action for guests", () => {
     expect(
       getUserActionTypes(
-        { isAnonymous: true, emailVerified: false, banned: false },
+        { ...person, isAnonymous: true, emailVerified: false, banned: false },
+        options,
+      ),
+    ).toEqual(["deactivate", "delete"]);
+  });
+
+  it("omits every email action for service accounts", () => {
+    expect(
+      getUserActionTypes(
+        {
+          isServiceAccount: true,
+          isAnonymous: false,
+          emailVerified: false,
+          banned: false,
+        },
         options,
       ),
     ).toEqual(["deactivate", "delete"]);
@@ -41,7 +57,7 @@ describe("getUserActionTypes", () => {
   it("never offers deactivating or deleting yourself", () => {
     expect(
       getUserActionTypes(
-        { isAnonymous: false, emailVerified: true, banned: false },
+        { ...person, isAnonymous: false, emailVerified: true, banned: false },
         { ...options, isSelf: true },
       ),
     ).toEqual(["sendPasswordReset"]);
@@ -50,7 +66,7 @@ describe("getUserActionTypes", () => {
   it("hides reset links when password sign-in is off", () => {
     expect(
       getUserActionTypes(
-        { isAnonymous: false, emailVerified: true, banned: false },
+        { ...person, isAnonymous: false, emailVerified: true, banned: false },
         { ...options, canSendPasswordReset: false },
       ),
     ).toEqual(["deactivate", "delete"]);
@@ -59,7 +75,7 @@ describe("getUserActionTypes", () => {
   it("offers only the actions the viewer has permission for", () => {
     expect(
       getUserActionTypes(
-        { isAnonymous: false, emailVerified: false, banned: false },
+        { ...person, isAnonymous: false, emailVerified: false, banned: false },
         { ...options, permissions: ["users:disable"] },
       ),
     ).toEqual(["deactivate"]);

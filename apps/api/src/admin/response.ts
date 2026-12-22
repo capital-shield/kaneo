@@ -16,6 +16,10 @@ export const adminUserSchema = z
     banned: z.boolean(),
     banReason: z.string().nullable(),
     banExpires: isoTimestamp.nullable(),
+    isServiceAccount: z.boolean().openapi({
+      description:
+        "A non-human account that authenticates only with API keys. Manage it under service accounts.",
+    }),
     lastActiveAt: isoTimestamp.nullable().openapi({
       description:
         "When one of the user's current sessions was last refreshed; null without a session.",

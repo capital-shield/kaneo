@@ -22,6 +22,7 @@ export const adminUserColumns = {
   banned: userTable.banned,
   banReason: userTable.banReason,
   banExpires: userTable.banExpires,
+  isServiceAccount: userTable.isServiceAccount,
   lastActiveAt: sql<Date | string | null>`(
     SELECT max(s."updated_at") AT TIME ZONE 'UTC'
     FROM "session" s WHERE s."user_id" = "user"."id"
