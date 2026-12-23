@@ -74,9 +74,7 @@ vi.mock("../../apps/api/src/plugins/sync/provider-issue", async (original) => {
     >();
   return {
     ...provider,
-    providerIssue: async (
-      ...args: Parameters<typeof provider.providerIssue>
-    ) =>
+    providerIssue: async (...args: Parameters<typeof provider.providerIssue>) =>
       args[2]
         ? provider.providerIssue(...args)
         : { read: mocks.read, write: mocks.write },
